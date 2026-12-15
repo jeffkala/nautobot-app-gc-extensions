@@ -2,25 +2,34 @@
 name = "nautobot-app-gc-extensions"
 version = "0.1.0"
 description = "Extensions for the Nautobot Golden Config app: custom dispatchers and compliance functions."
+authors = [{ name = "Jeff Kala" }]
 readme = "README.md"
 requires-python = ">=3.10,<3.15"
 dependencies = [
     "nautobot-golden-config>=3.0.0,<4.0.0",
-    "nornir-nautobot>=3.3.0",
+    "nornir-nautobot>=3.3.0,<6.0.0",
     "deepdiff>=8.0.0,<9.0.0",
+    "lxml>=4.9.0",
+    "ncclient>=0.6.16",
+    "netutils>=1.6.0",
     "PyYAML>=6.0",
     "requests>=2.31",
 ]
 
-[project.optional-dependencies]
-dev = ["pytest", "ruff"]
+[tool.poetry]
+packages = [{ include = "gc_extensions" }]
+
+[tool.poetry.group.dev.dependencies]
+pytest = "*"
+requests-mock = "*"
+ruff = "*"
 
 [build-system]
 requires = ["poetry-core>=2.0.0"]
 build-backend = "poetry.core.masonry.api"
 
-[tool.poetry]
-packages = [{ include = "gc_extensions" }]
+[tool.pytest.ini_options]
+testpaths = ["tests"]
 
 [tool.ruff]
 line-length = 120

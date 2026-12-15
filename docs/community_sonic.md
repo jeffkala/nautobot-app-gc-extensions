@@ -8,8 +8,8 @@ YANG-modeled, API-first device such as community SONiC. Nothing in the app chang
 
 | File | Role |
 | --- | --- |
-| `gc_extensions/community_sonic/dispatcher.py` | `RestconfSonic`: backs up RESTCONF resources as one JSON document, and stores rendered templates as the same canonical JSON. |
-| `gc_extensions/community_sonic/compliance.py` | `custom_compliance`: compares a JSON rule's keys after normalizing YANG JSON encoding. |
+| `gc_extensions/community_sonic/dispatcher.py` | `RestconfSonic`: extends the [RESTCONF dispatcher](restconf.md) to take its paths from the compliance rules, and stores rendered templates as the same canonical JSON. |
+| `gc_extensions/community_sonic/compliance.py` | `custom_compliance`: compares a JSON rule's keys after normalizing YANG JSON encoding. `gc_extensions.compliance.custom_compliance` calls it for `json` rules. |
 
 ## How it fits together
 
@@ -56,7 +56,7 @@ YANG-modeled, API-first device such as community SONiC. Nothing in the app chang
         },
         "nautobot_golden_config": {
             "custom_dispatcher": {"community_sonic": "gc_extensions.community_sonic.dispatcher.RestconfSonic"},
-            "get_custom_compliance": "gc_extensions.community_sonic.compliance.custom_compliance",
+            "get_custom_compliance": "gc_extensions.compliance.custom_compliance",
         },
     }
     ```
